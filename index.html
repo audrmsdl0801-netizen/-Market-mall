@@ -91,7 +91,38 @@ h3{font-size:15px;margin:0 0 12px}
  <div class="card item" onclick="choose('텔레그램 프리미엄')"><div class="itemicon">★</div><div class="iteminfo"><b>텔레그램 프리미엄</b><small>3개월 · 6개월 · 1년</small></div><div class="itemprice">상품 선택 ›</div></div>
  <div class="card item" onclick="choose('디지털 이미지 상품')"><div class="itemicon">◇</div><div class="iteminfo"><b>디지털 이미지 상품</b><small>이미지 · 사진 · 디자인 파일</small></div><div class="itemprice">상품 선택 ›</div></div>
 </section>
+<!-- 30일 eSIM 용량 선택 -->
+<section class="page" id="option30">
+ <h1>30일 eSIM 상품 선택</h1>
+ <p class="sub">원하는 데이터 용량을 선택해 주세요.</p>
 
+ <div class="card item" onclick="choose('eSIM 30일 500MB')">
+  <div class="iteminfo"><b>500MB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 30일 1GB')">
+  <div class="iteminfo"><b>1GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 30일 2GB')">
+  <div class="iteminfo"><b>2GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 30일 3GB')">
+  <div class="iteminfo"><b>3GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 30일 완전무제한')">
+  <div class="iteminfo"><b>완전무제한</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <button class="btn alt" onclick="go('buy')">뒤로가기</button>
+</section>
 <!-- 결제 진행 -->
 <section class="page" id="checkout">
  <h1>결제 진행</h1><p class="sub">선택한 상품을 확인해 주세요.</p>
@@ -197,8 +228,22 @@ function go(id){
  window.scrollTo(0,0);
 }
 function choose(name){
- selectedProduct = name;
 
+ if(name === "5G eSIM 30일 데이터"){
+  go("option30");
+  return;
+ }
+
+ if(name.startsWith("eSIM 30일")){
+  selectedProduct = name;
+  document.getElementById("selectedName").textContent = name;
+  document.getElementById("paymentName").textContent = name;
+  document.getElementById("orderNo").textContent = "결제하기를 누르면 생성됩니다.";
+  go("checkout");
+  return;
+ }
+
+ selectedProduct = name;
  document.getElementById("selectedName").textContent = name;
  document.getElementById("paymentName").textContent = name;
  document.getElementById("orderNo").textContent = "결제하기를 누르면 생성됩니다.";
