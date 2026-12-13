@@ -219,10 +219,21 @@ async function createOrder(){
   return;
  }
 
- const productCodes = {
+const productCodes = {
   "5G eSIM 7일 완전무제한": "esim_7_unlimited",
-  "5G eSIM 15일 완전무제한": "esim_15_unlimited"
- };
+  "5G eSIM 15일 완전무제한": "esim_15_unlimited",
+  "eSIM 30일 500MB": "esim_30_500",
+  "eSIM 30일 1GB": "esim_30_1",
+  "eSIM 30일 2GB": "esim_30_2",
+  "eSIM 30일 3GB": "esim_30_3",
+  "eSIM 30일 완전무제한": "esim_30_unlimited",
+  "eSIM 60일 1GB": "esim_60_1",
+  "eSIM 60일 2GB": "esim_60_2",
+  "eSIM 60일 3GB": "esim_60_3",
+  "eSIM 90일 1GB": "esim_90_1",
+  "eSIM 90일 2GB": "esim_90_2",
+  "eSIM 90일 3GB": "esim_90_3"
+};
 
  const productCode = productCodes[selectedProduct];
 
