@@ -101,7 +101,7 @@ h3{font-size:15px;margin:0 0 12px}
   <div class="row"><span>결제 수단</span><b>USDT (TRC20)</b></div>
   <div class="row"><span>주문번호</span><b id="orderNo">주문 생성 후 표시</b></div>
   <div class="notice">상품 가격과 주문번호는 실제 주문 서버 연결 후 표시됩니다.</div>
-  <button class="btn" onclick="go('payment')">결제하기</button>
+  <button class="btn" onclick="createOrder()">결제하기</button>
   <button class="btn alt" onclick="go('buy')">상품 다시 선택</button>
  </div>
 </section>
@@ -197,10 +197,70 @@ function go(id){
  window.scrollTo(0,0);
 }
 function choose(name){
- selectedProduct=name;
- document.getElementById("selectedName").textContent=name;
- document.getElementById("paymentName").textContent=name;
+ selectedProduct = name;
+
+ document.getElementById("selectedName").textContent = name;
+ document.getElementById("paymentName").textContent = name;
+ document.getElementById("orderNo").textContent = "결제하기를 누르면 생성됩니다.";
+
  go("checkout");
+}
+async function createOrder(){
+ if(!selectedProduct){
+  alert("먼저 상품을 선택해 주세요.");
+  go("buy");
+  return;
+ }
+
+ const tg = window.Telegram?.WebApp;
+
+ if(!tg || !tg.initData){
+  alert("텔레그램에서 실행해 주세요.");
+  return;
+ }
+
+ const productCodes = {
+  "5G eSIM 7일 완전무제한": "esim_7_unlimited",
+  "5G eSIM 15일 완전무제한": "esim_15_unlimited"
+ };
+
+ const productCode = productCodes[selectedProduct];
+
+ if(!productCode){
+  alert("이 상품은 아직 주문 연결 준비 중입니다.");
+  return;
+ }
+
+ try{
+  const response = await fetch(
+   "https://restless-mouse-f030global-market-api.audrmsdl0801.workers.dev/orders",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     init_data:tg.initData,
+     product_code:productCode
+    })
+   }
+  );
+
+  const data = await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "주문 생성 실패");
+  }
+
+  currentOrder = data;
+
+  document.getElementById("orderNo").textContent = data.order_no;
+
+  alert("주문이 생성되었습니다.\n주문번호: " + data.order_no);
+
+  go("payment");
+
+ }catch(error){
+  alert("주문 생성 오류: " + error.message);
+ }
 }
 function copyWallet(){
  const value=document.getElementById("walletAddress").textContent.trim();
