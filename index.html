@@ -273,7 +273,57 @@ function requestCheck(){
  if(!selectedProduct){alert("먼저 상품을 선택해 주세요.");go("buy");return;}
  alert("현재는 화면 시안입니다. 실제 입금 확인 요청과 관리자 알림은 서버 연결 후 작동합니다.");
 }
-function refreshOrders(){alert("주문 서버 연결 후 실제 주문 내역을 불러옵니다.");}
+async function refreshOrders(){
+ const tg = window.Telegram?.WebApp;
+
+ if(!tg || !tg.initData){
+  alert("텔레그램에서 실행해 주세요.");
+  return;
+ }
+
+ const card = document.getElementById("orderCard");
+ card.innerHTML = '<div class="empty">주문 내역을 불러오는 중입니다...</div>';
+
+ try{
+  const url = "https://restless-mouse-f030global-market-api.audrmsdl0801.workers.dev/orders?init_data=" + encodeURIComponent(tg.initData);
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if(!response.ok || !data.success){
+   throw new Error(data.message || "주문 내역 조회 실패");
+  }
+
+  if(!data.orders || data.orders.length === 0){
+   card.innerHTML = '<div class="empty">아직 주문 내역이 없습니다.</div>';
+   return;
+  }
+
+  card.innerHTML = data.orders.map(order => `
+   <div class="card">
+    <div class="row"><span>주문번호</span><b>${escapeHtml(order.order_no)}</b></div>
+    <div class="row"><span>상품명</span><b>${escapeHtml(order.product_name)}</b></div>
+    <div class="row"><span>금액</span><b>${Number(order.amount).toLocaleString("ko-KR")}원</b></div>
+    <div class="row"><span>상태</span><b>${escapeHtml(order.status)}</b></div>
+    <div class="row"><span>주문일</span><b>${escapeHtml(order.created_at)}</b></div>
+   </div>
+  `).join("");
+
+ }catch(error){
+  card.innerHTML = '<div class="empty">주문 내역을 불러오지 못했습니다.</div>';
+  alert("주문 내역 조회 오류: " + error.message);
+ }
+}
+
+function escapeHtml(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[ch]));
+}
 function refreshProfile(){alert("회원 정보 새로고침 화면입니다.");}
 </script>
 </body>
