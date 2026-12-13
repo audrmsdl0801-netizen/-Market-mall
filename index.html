@@ -123,6 +123,7 @@ h3{font-size:15px;margin:0 0 12px}
 
  <button class="btn alt" onclick="go('buy')">뒤로가기</button>
 </section>
+  
 <!-- 결제 진행 -->
 <section class="page" id="checkout">
  <h1>결제 진행</h1><p class="sub">선택한 상품을 확인해 주세요.</p>
@@ -135,6 +136,52 @@ h3{font-size:15px;margin:0 0 12px}
   <button class="btn" onclick="createOrder()">결제하기</button>
   <button class="btn alt" onclick="go('buy')">상품 다시 선택</button>
  </div>
+</section>
+
+<!-- 60일 eSIM 용량 선택 -->
+<section class="page" id="option60">
+ <h1>60일 eSIM 상품 선택</h1>
+ <p class="sub">원하는 데이터 용량을 선택해 주세요.</p>
+
+ <div class="card item" onclick="choose('eSIM 60일 1GB')">
+  <div class="iteminfo"><b>1GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 60일 2GB')">
+  <div class="iteminfo"><b>2GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 60일 3GB')">
+  <div class="iteminfo"><b>3GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <button class="btn alt" onclick="go('buy')">뒤로가기</button>
+</section>
+
+<!-- 90일 eSIM 용량 선택 -->
+<section class="page" id="option90">
+ <h1>90일 eSIM 상품 선택</h1>
+ <p class="sub">원하는 데이터 용량을 선택해 주세요.</p>
+
+ <div class="card item" onclick="choose('eSIM 90일 1GB')">
+  <div class="iteminfo"><b>1GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 90일 2GB')">
+  <div class="iteminfo"><b>2GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <div class="card item" onclick="choose('eSIM 90일 3GB')">
+  <div class="iteminfo"><b>3GB</b></div>
+  <div class="itemprice">선택 ›</div>
+ </div>
+
+ <button class="btn alt" onclick="go('buy')">뒤로가기</button>
 </section>
 
 <!-- 결제 주소 -->
@@ -227,6 +274,7 @@ function go(id){
  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.id===id));
  window.scrollTo(0,0);
 }
+
 function choose(name){
 
  if(name === "5G eSIM 30일 데이터"){
@@ -234,7 +282,19 @@ function choose(name){
   return;
  }
 
- if(name.startsWith("eSIM 30일")){
+ if(name === "5G eSIM 60일 데이터"){
+  go("option60");
+  return;
+ }
+
+ if(name === "5G eSIM 90일 데이터"){
+  go("option90");
+  return;
+ }
+
+ if(name.startsWith("eSIM 30일") ||
+    name.startsWith("eSIM 60일") ||
+    name.startsWith("eSIM 90일")){
   selectedProduct = name;
   document.getElementById("selectedName").textContent = name;
   document.getElementById("paymentName").textContent = name;
@@ -250,6 +310,7 @@ function choose(name){
 
  go("checkout");
 }
+
 async function createOrder(){
  if(!selectedProduct){
   alert("먼저 상품을 선택해 주세요.");
