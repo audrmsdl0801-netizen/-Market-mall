@@ -209,7 +209,8 @@ h3{font-size:15px;margin:0 0 12px}
   <div class="row"><span>결제 네트워크</span><b>USDT(TRC20)</b></div>
   <div class="row"><span>USDT(TRC20) 환산 금액</span><b id="paymentAmount">계산 중...</b></div>
   <p class="sub">입금 지갑 주소</p>
-  <div class="address" id="walletAddress">TC3AR5EZoAJvqhTYjYzPNdWnES6yWZgpNL</div>
+  <div class="address" id="walletAddress"
+ onclick="selectTestAddress()">TC3AR5EZoAJvqhTYjYzPNdWnES6yWZgpNL</div>
   <button class="btn alt" onclick="copyWallet()">주소 복사</button>
   <div class="notice">반드시 USDT TRC20 네트워크로 입금해 주세요. 잘못된 네트워크로 전송하면 자산을 복구하지 못할 수 있습니다.</div>
   <button class="btn" onclick="requestCheck()">입금 확인하기</button>
