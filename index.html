@@ -457,36 +457,28 @@ const productCodes = {
  selection.removeAllRanges();
  selection.addRange(range);
 }
-function copyWallet(){
- const value = document.getElementById("walletAddress").textContent.trim();
-  
+async function copyWallet(){
+ const element = document.getElementById("walletAddress");
+ const value = element.textContent.trim();
 
  if(!value){
   alert("복사할 테스트 주소가 없습니다.");
   return;
  }
 
- const textarea = document.createElement("textarea");
- textarea.value = value;
- textarea.style.position = "fixed";
- textarea.style.opacity = "0";
-
- document.body.appendChild(textarea);
- textarea.focus();
-textarea.select();
-
  try{
-  const success = document.execCommand("copy");
-
-  if(success){
-   alert("테스트 문자열을 복사했습니다.");
-  }else{
-   alert("복사에 실패했습니다.");
-  }
+  await navigator.clipboard.writeText(value);
+  alert("테스트 문자열을 복사했습니다.");
  }catch(error){
-  alert("복사에 실패했습니다.");
- }finally{
-  document.body.removeChild(textarea);
+
+  const selection = window.getSelection();
+  const range = document.createRange();
+
+  range.selectNodeContents(element);
+  selection.removeAllRanges();
+  selection.addRange(range);
+
+  alert("자동 복사에 실패했습니다.\n주소가 선택되었습니다. Ctrl + C를 눌러 복사해 주세요.");
  }
 }
 function requestCheck(){
