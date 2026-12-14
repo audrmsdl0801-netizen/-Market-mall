@@ -303,6 +303,9 @@ async function updateUsdtPrice(){
   priceElement.textContent =
    usdtAmount.toFixed(2) + " USDT";
 
+   document.getElementById("paymentAmount").textContent =
+ usdtAmount.toFixed(2) + " USDT";
+
  }catch(error){
   priceElement.textContent = "시세 조회 실패";
  }
