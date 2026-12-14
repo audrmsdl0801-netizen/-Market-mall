@@ -274,6 +274,39 @@ const PRODUCT_PRICES = {
  "eSIM 90일 2GB": 140000,
  "eSIM 90일 3GB": 160000
 };
+
+  let usdtKrwRate = 0;
+
+async function updateUsdtPrice(){
+
+ const priceElement = document.getElementById("usdtPrice");
+
+ if(!priceElement || !selectedAmount){
+  return;
+ }
+
+ try{
+  const response = await fetch(
+   "https://api.upbit.com/v1/ticker?markets=KRW-USDT"
+  );
+
+  if(!response.ok){
+   throw new Error("시세 조회 실패");
+  }
+
+  const data = await response.json();
+
+  usdtKrwRate = data[0].trade_price;
+
+  const usdtAmount = selectedAmount / usdtKrwRate;
+
+  priceElement.textContent =
+   usdtAmount.toFixed(2) + " USDT";
+
+ }catch(error){
+  priceElement.textContent = "시세 조회 실패";
+ }
+}
 let currentOrder = null;
 
 const tg = window.Telegram?.WebApp;
@@ -326,7 +359,8 @@ function choose(name){
    ? selectedAmount.toLocaleString("ko-KR") + "원"
    : "가격 안내 예정";
 
- go("checkout");
+go("checkout");
+ updateUsdtPrice();
 }
 
 async function createOrder(){
