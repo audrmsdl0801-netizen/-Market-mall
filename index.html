@@ -310,21 +310,17 @@ function choose(name){
   return;
  }
 
- if(name.startsWith("eSIM 30일") ||
-    name.startsWith("eSIM 60일") ||
-    name.startsWith("eSIM 90일")){
-  selectedProduct = name;
-  document.getElementById("selectedName").textContent = name;
-  document.getElementById("paymentName").textContent = name;
-  document.getElementById("orderNo").textContent = "결제하기를 누르면 생성됩니다.";
-  go("checkout");
-  return;
- }
-
  selectedProduct = name;
+ selectedAmount = PRODUCT_PRICES[name] || 0;
+
  document.getElementById("selectedName").textContent = name;
  document.getElementById("paymentName").textContent = name;
  document.getElementById("orderNo").textContent = "결제하기를 누르면 생성됩니다.";
+
+ document.getElementById("checkoutPrice").textContent =
+  selectedAmount
+   ? selectedAmount.toLocaleString("ko-KR") + "원"
+   : "가격 안내 예정";
 
  go("checkout");
 }
