@@ -99,27 +99,27 @@ h3{font-size:15px;margin:0 0 12px}
 
  <div class="card item" onclick="choose('eSIM 30일 500MB')">
   <div class="iteminfo"><b>500MB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">50,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 30일 1GB')">
   <div class="iteminfo"><b>1GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">60,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 30일 2GB')">
   <div class="iteminfo"><b>2GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">70,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 30일 3GB')">
   <div class="iteminfo"><b>3GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">80,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 30일 완전무제한')">
   <div class="iteminfo"><b>완전무제한</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">100,000원</div>
  </div>
 
  <button class="btn alt" onclick="go('buy')">뒤로가기</button>
@@ -130,7 +130,7 @@ h3{font-size:15px;margin:0 0 12px}
  <h1>결제 진행</h1><p class="sub">선택한 상품을 확인해 주세요.</p>
  <div class="card">
   <div class="row"><span>상품명</span><b id="selectedName">-</b></div>
-  <div class="row"><span>결제 금액</span><b>가격 연동 예정</b></div>
+  <div class="row"><span>결제 금액</span><b id="checkoutPrice">-</b></div>
   <div class="row"><span>결제 수단</span><b>USDT (TRC20)</b></div>
   <div class="row"><span>주문번호</span><b id="orderNo">주문 생성 후 표시</b></div>
   <div class="notice">상품 가격과 주문번호는 실제 주문 서버 연결 후 표시됩니다.</div>
@@ -146,17 +146,17 @@ h3{font-size:15px;margin:0 0 12px}
 
  <div class="card item" onclick="choose('eSIM 60일 1GB')">
   <div class="iteminfo"><b>1GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">100,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 60일 2GB')">
   <div class="iteminfo"><b>2GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">115,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 60일 3GB')">
   <div class="iteminfo"><b>3GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">130,000원</div>
  </div>
 
  <button class="btn alt" onclick="go('buy')">뒤로가기</button>
@@ -169,17 +169,17 @@ h3{font-size:15px;margin:0 0 12px}
 
  <div class="card item" onclick="choose('eSIM 90일 1GB')">
   <div class="iteminfo"><b>1GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">120,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 90일 2GB')">
   <div class="iteminfo"><b>2GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">140,000원</div>
  </div>
 
  <div class="card item" onclick="choose('eSIM 90일 3GB')">
   <div class="iteminfo"><b>3GB</b></div>
-  <div class="itemprice">선택 ›</div>
+  <div class="itemprice">160,000원</div>
  </div>
 
  <button class="btn alt" onclick="go('buy')">뒤로가기</button>
@@ -253,6 +253,23 @@ const BOT_USERNAME = "globalesimwang_bot";
 // 실제 지갑 주소와 가격은 서버 연결 단계에서 안전하게 연결합니다.
 
 let selectedProduct = "";
+  let selectedAmount = 0;
+
+const PRODUCT_PRICES = {
+ "5G eSIM 7일 완전무제한": 40000,
+ "5G eSIM 15일 완전무제한": 75000,
+ "eSIM 30일 500MB": 50000,
+ "eSIM 30일 1GB": 60000,
+ "eSIM 30일 2GB": 70000,
+ "eSIM 30일 3GB": 80000,
+ "eSIM 30일 완전무제한": 100000,
+ "eSIM 60일 1GB": 100000,
+ "eSIM 60일 2GB": 115000,
+ "eSIM 60일 3GB": 130000,
+ "eSIM 90일 1GB": 120000,
+ "eSIM 90일 2GB": 140000,
+ "eSIM 90일 3GB": 160000
+};
 let currentOrder = null;
 
 const tg = window.Telegram?.WebApp;
