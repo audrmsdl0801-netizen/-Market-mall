@@ -435,11 +435,34 @@ const productCodes = {
  }
 }
 function copyWallet(){
- const value=document.getElementById("walletAddress").textContent.trim();
- if(value.includes("연결 예정")){
-  alert("실제 지갑 주소는 다음 단계에서 연결합니다.");return;
+ const value = document.getElementById("walletAddress").textContent.trim();
+
+ if(!value){
+  alert("복사할 테스트 주소가 없습니다.");
+  return;
  }
- navigator.clipboard.writeText(value).then(()=>alert("주소를 복사했습니다.")).catch(()=>alert("주소 복사에 실패했습니다."));
+
+ const textarea = document.createElement("textarea");
+ textarea.value = value;
+ textarea.style.position = "fixed";
+ textarea.style.opacity = "0";
+
+ document.body.appendChild(textarea);
+ textarea.select();
+
+ try{
+  const success = document.execCommand("copy");
+
+  if(success){
+   alert("테스트 문자열을 복사했습니다.");
+  }else{
+   alert("복사에 실패했습니다.");
+  }
+ }catch(error){
+  alert("복사에 실패했습니다.");
+ }finally{
+  document.body.removeChild(textarea);
+ }
 }
 function requestCheck(){
  if(!selectedProduct){alert("먼저 상품을 선택해 주세요.");go("buy");return;}
