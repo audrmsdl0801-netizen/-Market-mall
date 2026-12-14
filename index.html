@@ -449,7 +449,8 @@ function copyWallet(){
  textarea.style.opacity = "0";
 
  document.body.appendChild(textarea);
- textarea.select();
+ textarea.focus();
+textarea.select();
 
  try{
   const success = document.execCommand("copy");
