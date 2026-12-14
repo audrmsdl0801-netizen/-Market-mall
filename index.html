@@ -44,7 +44,19 @@ h3{font-size:15px;margin:0 0 12px}
 .row span{color:var(--muted)}.row b{text-align:right;overflow-wrap:anywhere}
 .pill{display:inline-block;border:1px solid #917746;color:var(--gold);padding:5px 9px;border-radius:20px;font-size:10px}
 .notice{padding:13px;border-radius:12px;background:#0b1a2b;border:1px solid #3b536b;color:#c4d1df;font-size:11px;line-height:1.8;margin-top:13px}
-.address{background:#07111e;padding:15px;border:1px solid #536a80;border-radius:12px;text-align:center;overflow-wrap:anywhere;font-size:12px;margin:12px 0}
+.address{
+ background:#07111e;
+ padding:15px;
+ border:1px solid #536a80;
+ border-radius:12px;
+ text-align:center;
+ overflow-x:auto;
+ white-space:nowrap;
+ font-size:13px;
+ margin:12px 0;
+ user-select:all;
+ cursor:text;
+}
 .profilehead{text-align:center;padding:18px}
 .avatar{width:65px;height:65px;border-radius:50%;margin:auto;background:#28445e;display:grid;place-items:center;font-size:30px;border:2px solid var(--gold)}
 .empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:12px}
