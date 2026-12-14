@@ -447,6 +447,16 @@ const productCodes = {
   alert("주문 생성 오류: " + error.message);
  }
 }
+  function selectTestAddress(){
+ const element = document.getElementById("walletAddress");
+
+ const selection = window.getSelection();
+ const range = document.createRange();
+
+ range.selectNodeContents(element);
+ selection.removeAllRanges();
+ selection.addRange(range);
+}
 function copyWallet(){
  const value = document.getElementById("walletAddress").textContent.trim();
   
