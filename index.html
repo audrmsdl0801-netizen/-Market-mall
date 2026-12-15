@@ -63,6 +63,37 @@ h3{font-size:15px;margin:0 0 12px}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:9;display:flex;justify-content:space-around;background:#071323f5;border-top:1px solid #394e64;padding:10px 2px max(10px,env(safe-area-inset-bottom))}
 .nav{border:0;background:none;color:#9eafc0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:48px;cursor:pointer}
 .nav span{font-size:20px}.nav.active{color:var(--gold);font-weight:bold}
+  /* EVENT POPUP */
+.event-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#000c;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.event-popup{
+ width:100%;
+ max-width:420px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:#10243b;
+ border:1px solid #92784a;
+ border-radius:16px;
+ padding:12px;
+ text-align:center;
+}
+.event-popup img{
+ width:100%;
+ display:block;
+ border-radius:10px;
+}
+.event-popup .btn{
+ display:block;
+ text-decoration:none;
+}
 </style>
 </head>
 <body>
@@ -591,5 +622,25 @@ function escapeHtml(value){
 }
 function refreshProfile(){alert("회원 정보 새로고침 화면입니다.");}
 </script>
+<!-- EVENT POPUP -->
+<div class="event-overlay" id="eventPopup">
+ <div class="event-popup">
+
+  <img src="특별한%20미니앱%20eSIM%203%2B1%20이벤트%20팝업.png" alt="전세계 Market mall 3+1 이벤트">
+
+  <a class="btn" href="https://t.me/esimwang" target="_blank">
+   이벤트 문의 및 관리자 연결
+  </a>
+
+  <a class="btn alt" href="https://t.me/esimwang7" target="_blank">
+   전세계 Market mall 채널 입장
+  </a>
+
+  <button class="btn alt" onclick="document.getElementById('eventPopup').style.display='none'">
+   닫기
+  </button>
+
+ </div>
+</div>
 </body>
 </html>
