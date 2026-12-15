@@ -524,11 +524,14 @@ async function requestCheck(){
    throw new Error(data.message || "입금 확인 요청 실패");
   }
 
-  alert(
+alert(
    "✅ 입금 확인 요청이 접수되었습니다.\n\n" +
    "주문번호: " + currentOrder.order_no + "\n\n" +
    "입금 내역을 확인한 후 상품을 전달해 드리겠습니다."
   );
+
+  await refreshOrders();
+  go("orders");
 
  }catch(error){
   alert("입금 확인 요청 오류: " + error.message);
