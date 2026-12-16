@@ -325,40 +325,43 @@ const PRODUCT_PRICES = {
  "eSIM 90일 2GB": 140000,
  "eSIM 90일 3GB": 160000
 };
+  const PRODUCT_USDT_PRICES = {
+ "5G eSIM 7일 완전무제한": 30,
+ "5G eSIM 15일 완전무제한": 55,
+ "eSIM 30일 500MB": 35,
+ "eSIM 30일 1GB": 45,
+ "eSIM 30일 2GB": 52,
+ "eSIM 30일 3GB": 60,
+ "eSIM 30일 완전무제한": 75,
+ "eSIM 60일 1GB": 75,
+ "eSIM 60일 2GB": 85,
+ "eSIM 60일 3GB": 95,
+ "eSIM 90일 1GB": 90,
+ "eSIM 90일 2GB": 105,
+ "eSIM 90일 3GB": 115
+};
 
   let usdtKrwRate = 0;
 
-async function updateUsdtPrice(){
+function updateUsdtPrice(){
 
  const priceElement = document.getElementById("usdtPrice");
+ const paymentElement = document.getElementById("paymentAmount");
 
- if(!priceElement || !selectedAmount){
+ const usdtAmount = PRODUCT_USDT_PRICES[selectedProduct];
+
+ if(usdtAmount === undefined){
+  if(priceElement) priceElement.textContent = "가격 안내 예정";
+  if(paymentElement) paymentElement.textContent = "가격 안내 예정";
   return;
  }
 
- try{
-  const response = await fetch(
-   "https://api.upbit.com/v1/ticker?markets=KRW-USDT"
-  );
+ if(priceElement){
+  priceElement.textContent = usdtAmount + " USDT";
+ }
 
-  if(!response.ok){
-   throw new Error("시세 조회 실패");
-  }
-
-  const data = await response.json();
-
-  usdtKrwRate = data[0].trade_price;
-
-  const usdtAmount = selectedAmount / usdtKrwRate;
-
-  priceElement.textContent =
-   usdtAmount.toFixed(2) + " USDT";
-
-   document.getElementById("paymentAmount").textContent =
- usdtAmount.toFixed(2) + " USDT";
-
- }catch(error){
-  priceElement.textContent = "시세 조회 실패";
+ if(paymentElement){
+  paymentElement.textContent = usdtAmount + " USDT";
  }
 }
 let currentOrder = null;
@@ -408,9 +411,9 @@ function choose(name){
  document.getElementById("paymentName").textContent = name;
  document.getElementById("orderNo").textContent = "결제하기를 누르면 생성됩니다.";
 
- document.getElementById("checkoutPrice").textContent =
-  selectedAmount
-   ? selectedAmount.toLocaleString("ko-KR") + "원"
+document.getElementById("checkoutPrice").textContent =
+  PRODUCT_USDT_PRICES[name] !== undefined
+   ? PRODUCT_USDT_PRICES[name] + " USDT"
    : "가격 안내 예정";
 
 go("checkout");
